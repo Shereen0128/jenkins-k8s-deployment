@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins-k8s-deployment
+  labels:
+    app: jenkins-k8s
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jenkins-k8s
+  template:
+    metadata:
+      labels:
+        app: jenkins-k8s
+    spec:
+      containers:
+        - name: nginx-container
+          image: shereenhasnain/jenkins-k8s-deployment:latest
+          ports:
+            - containerPort: 80
